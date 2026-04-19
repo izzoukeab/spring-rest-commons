@@ -44,8 +44,8 @@ public class ApiException extends RuntimeException {
      * @return new ApiException
      */
     public static ApiException of(final HttpStatus status,
-                                  final ExceptionName exceptionName,
-                                  final String message) {
+                                  final String message,
+                                  final ExceptionName exceptionName) {
         return of(status, message, exceptionName, null);
     }
 
@@ -75,7 +75,19 @@ public class ApiException extends RuntimeException {
     public static ApiException notFound(final String resource, final Object id) {
         return ApiException.of(
                 HttpStatus.NOT_FOUND,
-                ExceptionName.ResourceNotFoundException,
-                resource + " not found with identifier: " + id);
+                resource + " not found with identifier: " + id,
+                ExceptionName.ResourceNotFoundException);
     }
+
+    /**
+     * Creates an unauthorized exception indicating missing or invalid authentication.
+     * @return 401 ApiException
+     */
+    public static ApiException unauthorized() {
+        return ApiException.of(
+                HttpStatus.UNAUTHORIZED,
+                "User doesn't have permission to access this resource",
+                ExceptionName.UnauthorizedException);
+    }
+
 }

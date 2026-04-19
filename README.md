@@ -43,6 +43,9 @@ handling, pagination, and custom validators.
 // 404
 throw ApiException.notFound("User", userId);
 
+// 401
+throw ApiException.unauthorized();
+
 // Generic
 throw ApiException.of(HttpStatus.CONFLICT,
         ExceptionName.ConflictException,
@@ -255,5 +258,3 @@ io/javloom/commons/
 MIT — free to use in personal and commercial projects.
 
 ---
-
-*Part of the [Javloom](https://github.com/javloom) open-source toolkit.*
